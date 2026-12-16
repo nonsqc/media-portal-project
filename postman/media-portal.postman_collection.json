@@ -1,0 +1,406 @@
+{
+  "info": {
+    "name": "Media Portal API",
+    "description": "API для управления медиаконтентом: статьи, видео, подкасты и эпизоды.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Articles",
+      "item": [
+        {
+          "name": "Create Article",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Первая статья\",\n  \"text\": \"Привет, мир! Это текст статьи.\",\n  \"author\": \"Админ\",\n  \"publishedAt\": \"2025-01-01T10:00:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/articles",
+              "host": ["{{base_url}}"],
+              "path": ["api", "articles"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Articles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/articles?page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "articles"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Article By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/articles/{{article_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "articles", "{{article_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Article",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Обновлённая статья\",\n  \"text\": \"Обновлённый текст статьи.\",\n  \"author\": \"Редактор\",\n  \"publishedAt\": \"2025-01-02T10:00:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/articles/{{article_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "articles", "{{article_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Article",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/articles/{{article_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "articles", "{{article_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Videos",
+      "item": [
+        {
+          "name": "Create Video",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Мой первый ролик\",\n  \"url\": \"https://example.com/video.mp4\",\n  \"durationSeconds\": 120\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/videos",
+              "host": ["{{base_url}}"],
+              "path": ["api", "videos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Videos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/videos?page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "videos"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Video By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/videos/{{video_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "videos", "{{video_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Video",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Обновлённое видео\",\n  \"url\": \"https://example.com/video-updated.mp4\",\n  \"durationSeconds\": 180\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/videos/{{video_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "videos", "{{video_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Video",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/videos/{{video_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "videos", "{{video_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Podcasts",
+      "item": [
+        {
+          "name": "Create Podcast",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Tech Talk Podcast\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/podcasts",
+              "host": ["{{base_url}}"],
+              "path": ["api", "podcasts"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Podcasts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/podcasts?page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "podcasts"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Podcast By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/podcasts/{{podcast_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "podcasts", "{{podcast_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Podcast",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Обновлённый подкаст\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/podcasts/{{podcast_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "podcasts", "{{podcast_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Podcast",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/podcasts/{{podcast_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "podcasts", "{{podcast_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Episodes",
+      "item": [
+        {
+          "name": "Add Episode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": 1,\n  \"title\": \"Первый выпуск\",\n  \"audioUrl\": \"https://example.com/episode1.mp3\",\n  \"durationSeconds\": 1800\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/podcasts/{{podcast_id}}/episodes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "podcasts", "{{podcast_id}}", "episodes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Episodes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/podcasts/{{podcast_id}}/episodes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "podcasts", "{{podcast_id}}", "episodes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Episode",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": 1,\n  \"title\": \"Обновлённый первый выпуск\",\n  \"audioUrl\": \"https://example.com/episode1-updated.mp3\",\n  \"durationSeconds\": 2000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/podcasts/{{podcast_id}}/episodes/{{episode_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "podcasts", "{{podcast_id}}", "episodes", "{{episode_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Episode",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/podcasts/{{podcast_id}}/episodes/{{episode_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "podcasts", "{{podcast_id}}", "episodes", "{{episode_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "article_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "video_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "podcast_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "episode_id",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}
