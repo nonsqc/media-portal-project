@@ -1,16 +1,8 @@
 package ru.urfu.media_portal.dto;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.*;
+import lombok.*;
 
-/**
- * DTO для создания и обновления эпизода подкаста.
- */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -22,11 +14,15 @@ public class EpisodeRequestDto {
     private Integer number;
 
     @NotBlank(message = "Title must not be blank")
+    @Size(max = 255)
     private String title;
 
     @NotBlank(message = "Audio URL must not be blank")
+    @Size(max = 512)
+    @Pattern(regexp = "https?://.+", message = "Audio URL must be an absolute HTTP(S) URL")
     private String audioUrl;
 
+    @NotNull(message = "Duration must not be null")
     @Positive(message = "Duration must be a positive number")
     private Integer durationSeconds;
 }
