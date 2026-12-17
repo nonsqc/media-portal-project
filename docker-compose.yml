@@ -1,18 +1,17 @@
-
 services:
   postgres:
     image: postgres:16-alpine
     container_name: media-postgres
     environment:
-      POSTGRES_DB: media_db
-      POSTGRES_USER: media
-      POSTGRES_PASSWORD: media
+      POSTGRES_DB: ${POSTGRES_DB:-media_db}
+      POSTGRES_USER: ${POSTGRES_USER:-media}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-media}
     ports:
-      - "5433:5432"
+      - "${POSTGRES_PORT:-5433}:5432"
     volumes:
       - pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U media -d media_db"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -21,25 +20,31 @@ services:
     image: mongo:7
     container_name: media-mongo
     ports:
-      - "27018:27017"
+      - "${MONGO_PORT:-27018}:27017"
     volumes:
       - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
 
   app:
     build: .
     container_name: media-portal
     ports:
-      - "8080:8080"
+      - "${APP_PORT:-8080}:8080"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/media_db
-      SPRING_DATASOURCE_USERNAME: media
-      SPRING_DATASOURCE_PASSWORD: media
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-media_db}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-media}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-media}
       SPRING_MONGODB_URI: mongodb://mongo:27017/media_portal
     depends_on:
       postgres:
         condition: service_healthy
       mongo:
-        condition: service_started
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:
