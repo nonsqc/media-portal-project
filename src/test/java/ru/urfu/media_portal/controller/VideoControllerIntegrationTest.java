@@ -4,18 +4,17 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
-import org.testcontainers.postgresql.PostgreSQLContainer;
-import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import ru.urfu.media_portal.dto.VideoRequestDto;
 import ru.urfu.media_portal.dto.VideoResponseDto;
 import ru.urfu.media_portal.repository.VideoRepository;
+import ru.urfu.media_portal.TestcontainersConfiguration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -23,20 +22,15 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 /**
  * Интеграционные тесты для {@link VideoController}.
  * <p>
- * Использует RestClient (из spring-web) и Testcontainers с PostgreSQL.
- * MongoDB исключена через spring.autoconfigure.exclude.
+ * Использует RestClient (из spring-web).
+ * Использует Testcontainers через {@link TestcontainersConfiguration}.
  * При отсутствии Docker тесты пропускаются благодаря
  * аннотации @Testcontainers(disabledWithoutDocker = true).
  */
 @Testcontainers(disabledWithoutDocker = true)
 @SpringBootTest(
-        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = {
-                "spring.autoconfigure.exclude=" +
-                        "org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration," +
-                        "org.springframework.boot.autoconfigure.data.mongo.MongoDataAutoConfiguration"
-        }
-)
+        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@Import(TestcontainersConfiguration.class)
 class VideoControllerIntegrationTest {
 
     @Autowired
@@ -49,10 +43,6 @@ class VideoControllerIntegrationTest {
     private int port;
 
     private RestClient restClient;
-
-    @Container
-    @ServiceConnection
-    static final PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16-alpine");
 
     @BeforeEach
     void setUp() {
