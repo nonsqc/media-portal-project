@@ -4,18 +4,17 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
-import org.testcontainers.postgresql.PostgreSQLContainer;
-import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import ru.urfu.media_portal.dto.ArticleRequestDto;
 import ru.urfu.media_portal.dto.ArticleResponseDto;
 import ru.urfu.media_portal.repository.ArticleRepository;
+import ru.urfu.media_portal.TestcontainersConfiguration;
 
 import java.time.LocalDateTime;
 import java.util.Map;
@@ -26,20 +25,14 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 /**
  * Интеграционные тесты для {@link ArticleController}.
  * <p>
- * Использует RestClient (из spring-web) и Testcontainers с PostgreSQL.
- * MongoDB исключена через spring.autoconfigure.exclude.
+ * Использует RestClient (из spring-web) и Testcontainers через {@link TestcontainersConfiguration}.
  * При отсутствии Docker тесты пропускаются благодаря
  * аннотации @Testcontainers(disabledWithoutDocker = true).
  */
 @Testcontainers(disabledWithoutDocker = true)
 @SpringBootTest(
-        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = {
-                "spring.autoconfigure.exclude=" +
-                        "org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration," +
-                        "org.springframework.boot.autoconfigure.data.mongo.MongoDataAutoConfiguration"
-        }
-)
+        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@Import(TestcontainersConfiguration.class)
 class ArticleControllerIntegrationTest {
 
     @Autowired
@@ -52,10 +45,6 @@ class ArticleControllerIntegrationTest {
     private int port;
 
     private RestClient restClient;
-
-    @Container
-    @ServiceConnection
-    static final PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16-alpine");
 
     @BeforeEach
     void setUp() {

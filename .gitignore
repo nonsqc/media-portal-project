@@ -1,3 +1,6 @@
+### System ###
+.DS_Store
+**/.DS_Store
 .env
 .gigaide
 HELP.md

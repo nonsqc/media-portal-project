@@ -1,0 +1,50 @@
+{
+  "info": {
+    "name": "Media Portal - MongoDB Comments",
+    "description": "Requests for creating root comments, nested replies and retrieving a comment tree.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "contentId", "value": "1" },
+    { "key": "contentType", "value": "ARTICLE" },
+    { "key": "commentId", "value": "REPLACE_AFTER_CREATE" },
+    { "key": "replyId", "value": "REPLACE_AFTER_REPLY" }
+  ],
+  "item": [
+    {
+      "name": "Create root comment",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"contentId\": 1,\n  \"contentType\": \"ARTICLE\",\n  \"author\": \"Demo user\",\n  \"text\": \"Root comment\",\n  \"metadata\": { \"source\": \"postman\", \"rating\": 5 }\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/comments"
+      }
+    },
+    {
+      "name": "Add reply",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"author\": \"Second user\",\n  \"text\": \"Reply to root\",\n  \"metadata\": { \"source\": \"postman\" }\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/comments/{{commentId}}/replies"
+      }
+    },
+    {
+      "name": "Add nested reply",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"author\": \"Third user\",\n  \"text\": \"Reply to reply\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/comments/{{replyId}}/replies"
+      }
+    },
+    {
+      "name": "Get comment tree",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/comments?contentId={{contentId}}&contentType={{contentType}}"
+      }
+    }
+  ]
+}
